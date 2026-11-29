@@ -1,0 +1,7 @@
+# make.fun entry — GRAVITY YARD
+kit/
+physics-kit.tar.gz
+out*/
+bundle*.tar.gz
+kode-klaim.txt
+.DS_Store

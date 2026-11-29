@@ -1,0 +1,293 @@
+/* GRAVITY YARD — dark junkyard theme. System fonts only: nothing loads
+   over the network, so the game plays fully offline. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0e0f16;
+  color: #f2ede3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 16px 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 2px 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 3px;
+  color: #ffb347;
+}
+
+header p {
+  margin: 2px 0 0;
+  color: #b8b0a0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 12px;
+}
+
+.score {
+  background: #1d1f2b;
+  border: 1px solid #34374a;
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 92px;
+}
+
+.score span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #9a93a8;
+}
+
+.score strong {
+  font-size: 24px;
+  color: #ffd94a;
+}
+
+main {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+#stage-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+#stage {
+  width: 960px;
+  height: 540px;
+  display: block;
+  background: #141a2e;
+  border: 2px solid #34374a;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(20, 22, 34, 0.92);
+  border: 1px solid #e8b93a;
+  color: #ffd94a;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.2;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+#challenges {
+  flex: 1 1 auto;
+  min-width: 240px;
+  background: #1d1f2b;
+  border: 1px solid #34374a;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+#challenges h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffb347;
+}
+
+.challenge {
+  padding: 10px 0;
+  border-top: 1px solid #2c2f42;
+}
+
+.challenge:first-of-type {
+  border-top: none;
+}
+
+.challenge.done .challenge-name {
+  color: #7ee2a0;
+}
+
+.challenge-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.challenge-hint {
+  font-size: 12px;
+  color: #9a93a8;
+  margin: 2px 0 8px;
+}
+
+.challenge-bar {
+  height: 8px;
+  background: #12131d;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.challenge-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #d99a26, #ffd94a);
+  transition: width 0.3s;
+}
+
+.challenge.done .challenge-fill {
+  background: linear-gradient(90deg, #2e9e5b, #7ee2a0);
+}
+
+.challenge-progress {
+  font-size: 12px;
+  color: #cfc8b8;
+  margin-top: 5px;
+}
+
+.sliders {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.sliders label {
+  font-size: 13px;
+  color: #cfc8b8;
+  display: grid;
+  gap: 4px;
+}
+
+.sliders input[type="range"] {
+  width: 100%;
+  accent-color: #e8b93a;
+}
+
+.sliders span {
+  font-size: 12px;
+  color: #9a93a8;
+}
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions button,
+.toolbar button,
+.materials button {
+  font: inherit;
+  font-size: 14px;
+  color: #f2ede3;
+  background: #2a2d3d;
+  border: 1px solid #444863;
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.actions button:hover,
+.toolbar button:hover,
+.materials button:hover {
+  background: #34374a;
+  border-color: #e8b93a;
+}
+
+#btn-drive {
+  background: #3d2f10;
+  border-color: #d99a26;
+  color: #ffd94a;
+  font-weight: 700;
+}
+
+.help {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #9a93a8;
+}
+
+footer {
+  margin-top: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.toolbar,
+.materials {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar button.active,
+.materials button.active {
+  background: #d99a26;
+  border-color: #ffd94a;
+  color: #1a1405;
+  font-weight: 700;
+}
+
+.materials button::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--swatch, #888);
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+@media (max-width: 1100px) {
+  main {
+    flex-direction: column;
+  }
+
+  #stage {
+    width: 100%;
+    height: auto;
+  }
+
+  #challenges {
+    width: 100%;
+  }
+}
